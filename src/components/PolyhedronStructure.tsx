@@ -1,10 +1,10 @@
 import { type FC } from "react";
 import { NodeSphere } from "./NodeSphere";
 import { StrutCylinder } from "./StrutCylinder";
+import { TRANSPARENT_COLOR, vertexColors } from "../constants";
+import type { Link, Points } from "../constants/types";
 
-type Link = [number, number];
-
-const points: [number, number, number][] = [
+export const points: Points = [
   [-1, -1, -1], // 0
   [1, -1, -1], // 1
   [1, 1, -1], // 2
@@ -13,18 +13,6 @@ const points: [number, number, number][] = [
   [1, -1, 1], // 5
   [1, 1, 1], // 6
   [-1, 1, 1], // 7
-];
-
-// 8 distinct vertex colors
-const vertexColors = [
-  "red",
-  "orange",
-  "yellow",
-  "green",
-  "cyan",
-  "blue",
-  "purple",
-  "white",
 ];
 
 // Cube edges
@@ -68,32 +56,45 @@ const midpoint = (
   (a[2] + b[2]) / 2,
 ];
 
-export const PolyhedronStructure: FC = () => {
+export const PolyhedronStructure: FC<{ highlightedNodes?: number[] }> = ({
+  highlightedNodes,
+}) => {
   const links = [...edges, ...faceDiagonals];
+
+  const isHighlighted = (i: number) => {
+    if (!highlightedNodes || highlightedNodes.length === 0) return true;
+    return highlightedNodes.includes(i);
+  };
 
   return (
     <>
       {/* Vertices */}
       {points.map((point, i) => (
-        <NodeSphere key={i} position={point} color={vertexColors[i]} />
+        <NodeSphere
+          key={i}
+          position={point}
+          color={isHighlighted(i) ? vertexColors[i] : TRANSPARENT_COLOR}
+        />
       ))}
 
       {/* Half–Half Colored Struts */}
       {links.flatMap(([a, b], i) => {
         const mid = midpoint(points[a], points[b]);
+        const aActive = isHighlighted(a);
+        const bActive = isHighlighted(b);
 
         return [
           <StrutCylinder
             key={`${i}-a`}
             start={points[a]}
             end={mid}
-            color={vertexColors[a]}
+            color={aActive ? vertexColors[a] : TRANSPARENT_COLOR}
           />,
           <StrutCylinder
             key={`${i}-b`}
             start={mid}
             end={points[b]}
-            color={vertexColors[b]}
+            color={bActive ? vertexColors[b] : TRANSPARENT_COLOR}
           />,
         ];
       })}
