@@ -18,3 +18,8 @@ export interface DevelopersPanelProps {
   selectedId?: string | null;
   onSelect: (id: string | null) => void;
 }
+
+export type JsonStructureInputProps = {
+  onLoad: (data: { points?: Points; links?: [number, number][] }) => void;
+  onReset: () => void;
+};

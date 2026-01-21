@@ -1,19 +1,25 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
+import { useState } from "react";
+
 import { PolyhedronStructure } from "../components/PolyhedronStructure";
 import { DevelopersPanel } from "../components/DevelopersPanel";
-import { useState } from "react";
-import { sampleDevelopers } from "../constants";
+import { JsonStructureInput } from "../components/JsonStructureInput";
 import ColorTechMapping from "../components/ColorTechMapping";
+
+import { sampleDevelopers } from "../constants";
+import type { Points } from "../constants/types";
 
 export default function Home() {
   const [selectedDev, setSelectedDev] = useState<string | null>(null);
+  const [points, setPoints] = useState<Points>();
+  const [links, setLinks] = useState<[number, number][]>();
 
   const selectedDeveloper =
     sampleDevelopers.find((d) => d.id === selectedDev) ?? null;
 
   const highlightedNodes = selectedDeveloper
-    ? selectedDeveloper.techNodeIds.map((id) => id - 1) // remove `-1` if already 0-based
+    ? selectedDeveloper.techNodeIds.map((id) => id - 1)
     : undefined;
 
   return (
@@ -22,10 +28,25 @@ export default function Home() {
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 5, 5]} intensity={1} />
 
-        <PolyhedronStructure highlightedNodes={highlightedNodes} />
+        <PolyhedronStructure
+          highlightedNodes={highlightedNodes}
+          points={points}
+          links={links}
+        />
 
         <OrbitControls />
       </Canvas>
+
+      <JsonStructureInput
+        onLoad={({ points, links }) => {
+          if (points) setPoints(points);
+          if (links) setLinks(links);
+        }}
+        onReset={() => {
+          setPoints(undefined);
+          setLinks(undefined);
+        }}
+      />
 
       <DevelopersPanel
         developers={sampleDevelopers}

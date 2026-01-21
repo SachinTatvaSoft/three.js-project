@@ -4,7 +4,7 @@ import { StrutCylinder } from "./StrutCylinder";
 import { TRANSPARENT_COLOR, vertexColors } from "../constants";
 import type { Link, Points } from "../constants/types";
 
-export const points: Points = [
+const defaultPoints: Points = [
   [-1, -1, -1], // 0
   [1, -1, -1], // 1
   [1, 1, -1], // 2
@@ -56,10 +56,13 @@ const midpoint = (
   (a[2] + b[2]) / 2,
 ];
 
-export const PolyhedronStructure: FC<{ highlightedNodes?: number[] }> = ({
-  highlightedNodes,
-}) => {
-  const links = [...edges, ...faceDiagonals];
+export const PolyhedronStructure: FC<{
+  highlightedNodes?: number[];
+  points?: Points;
+  links?: Link[];
+}> = ({ highlightedNodes, points: propsPoints, links: propsLinks }) => {
+  const points = propsPoints ?? defaultPoints;
+  const links = propsLinks ?? [...edges, ...faceDiagonals];
 
   const isHighlighted = (i: number) => {
     if (!highlightedNodes || highlightedNodes.length === 0) return true;
@@ -73,7 +76,11 @@ export const PolyhedronStructure: FC<{ highlightedNodes?: number[] }> = ({
         <NodeSphere
           key={i}
           position={point}
-          color={isHighlighted(i) ? vertexColors[i] : TRANSPARENT_COLOR}
+          color={
+            isHighlighted(i)
+              ? vertexColors[i % vertexColors.length]
+              : TRANSPARENT_COLOR
+          }
         />
       ))}
 
@@ -88,13 +95,21 @@ export const PolyhedronStructure: FC<{ highlightedNodes?: number[] }> = ({
             key={`${i}-a`}
             start={points[a]}
             end={mid}
-            color={aActive ? vertexColors[a] : TRANSPARENT_COLOR}
+            color={
+              aActive
+                ? vertexColors[a % vertexColors.length]
+                : TRANSPARENT_COLOR
+            }
           />,
           <StrutCylinder
             key={`${i}-b`}
             start={mid}
             end={points[b]}
-            color={bActive ? vertexColors[b] : TRANSPARENT_COLOR}
+            color={
+              bActive
+                ? vertexColors[b % vertexColors.length]
+                : TRANSPARENT_COLOR
+            }
           />,
         ];
       })}
