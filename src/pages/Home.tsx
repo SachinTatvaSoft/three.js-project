@@ -18,7 +18,7 @@ export default function Home() {
 
   return (
     <div style={{ height: "100vh", position: "relative" }}>
-      <Canvas camera={{ position: [4, 4, 4], fov: 60 }}>
+      <Canvas camera={{ position: [-3, -2, 6], fov: 60 }}>
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 5, 5]} intensity={1} />
 
