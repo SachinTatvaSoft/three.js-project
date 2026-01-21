@@ -12,16 +12,16 @@ export const techNodes: TechNode[] = [
 ];
 
 export const sampleDevelopers: Developer[] = [
-  { id: "TS_1", name: "Vishal Shah", techNodeIds: [1, 2, 3] }, // React, TypeScript
-  { id: "TS_2", name: "Chintan Patel", techNodeIds: [2, 4] }, // Node.js, Docker
-  { id: "TS_3", name: "Jigar Prajapati", techNodeIds: [5, 6] }, // Three.js, Next.js
-  { id: "TS_4", name: "Suraj Rathod", techNodeIds: [7, 3] }, // GraphQL, TypeScript
-  { id: "TS_5", name: "Jay Vadgama", techNodeIds: [8, 4] }, // AWS, Docker
-  { id: "TS_6", name: "Pritesh Makasana", techNodeIds: [1, 8] }, // React, AWS
-  { id: "TS_7", name: "Raviraj Solanki", techNodeIds: [1, 7] }, // React, GraphQL
-  { id: "TS_8", name: "Sachin Yadav", techNodeIds: [3, 5] }, // TypeScript, Three.js
-  { id: "TS_9", name: "Hemal Parmar", techNodeIds: [8, 7] }, // AWS, GraphQL
-  { id: "TS_10", name: "Kishan Pitroda", techNodeIds: [1] }, // React
+  { id: "TS_1", name: "Vishal Shah", techNodeIds: [1, 2, 3, 4, 5, 6, 7, 8] },
+  { id: "TS_2", name: "Chintan Patel", techNodeIds: [2, 4, 6, 8, 5, 1, 3] },
+  { id: "TS_3", name: "Jigar Prajapati", techNodeIds: [2, 4, 5, 7, 6, 1] },
+  { id: "TS_4", name: "Suraj Rathod", techNodeIds: [7, 3, 4] },
+  { id: "TS_5", name: "Jay Vadgama", techNodeIds: [8, 4, 3, 5, 1] },
+  { id: "TS_6", name: "Pritesh Makasana", techNodeIds: [1, 8] },
+  { id: "TS_7", name: "Raviraj Solanki", techNodeIds: [1, 7, 2, 5] },
+  { id: "TS_8", name: "Sachin Yadav", techNodeIds: [3, 5] },
+  { id: "TS_9", name: "Hemal Parmar", techNodeIds: [8] },
+  { id: "TS_10", name: "Kishan Pitroda", techNodeIds: [] },
 ];
 
 // 8 distinct vertex colors

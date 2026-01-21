@@ -65,7 +65,7 @@ export const PolyhedronStructure: FC<{
   const links = propsLinks ?? [...edges, ...faceDiagonals];
 
   const isHighlighted = (i: number) => {
-    if (!highlightedNodes || highlightedNodes.length === 0) return true;
+    if (!highlightedNodes || highlightedNodes.length === 0) return false;
     return highlightedNodes.includes(i);
   };
 
